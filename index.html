@@ -3,62 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CURRENCY CONVERTER</title>
-    
+    <title>ExchangeDesk | Currency Converter</title>
+
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2489/2489752.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="icon" type="exchange.png" href="exchange.png">
 </head>
 <body>
 
-<div class="container">
-    <h1>CURRENCY CONVERTER</h1>
-    <form>
-        <div class="amount">
-            <label for="amount">Amount:</label>
-            <input type="number" id="amount" name="amount">
-
-        </div>
-
-        <div class="dropdown"> 
-            <div class="from">
-                <p>From:</p>
-                <div class="select">
-                    <img src="https://flagsapi.com/US/flat/64.png" >
-                    <select id="fromCurrency" name="fromCurrency">
-                        <option value="USD" selected>USD</option>
-                        <option value="EUR">EUR</option>
-                        <option value="GBP">GBP</option>
-                        <option value="JPY">JPY</option>
-                        <option value = "INR">INR</option>
-                    </select>
-                </div>
-            </div>
-<i class="fa-solid fa-right-left" id="swap-icon" style="cursor: pointer;"></i>         
-   <div class="to">
-                <p>To:</p>
-                <div class="select">
-                    <img src="https://flagsapi.com/IN/flat/64.png" >
-                    <select id="toCurrency" name="toCurrency" >
-                        <option value="USD">USD</option>
-                        <option value="EUR">EUR</option>
-                        <option value="GBP">GBP</option>
-                        <option value="JPY">JPY</option>
-                        <option value = "INR" selected>INR</option>
-                    </select>
-                </div>
-        </div>
-
-        <div class="msg">1 USD = 83.50 INR</div>
-        <button type="submit" >GETTING EXCHANGE RATE</button>
-
-    </form>
+<div class="aurora" aria-hidden="true">
+    <span class="aurora-blob a"></span>
+    <span class="aurora-blob b"></span>
+    <span class="aurora-blob c"></span>
 </div>
 
-<script src = "codes.js"></script>
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+        <span>Exchange<span class="brand-accent">Desk</span></span>
+    </a>
+    <div class="topbar-meta">
+        <span class="live-dot"></span>
+        <span>Rates updating live</span>
+        <span id="today"></span>
+    </div>
+</header>
+
+<main class="app-shell">
+
+    <section class="intro">
+        <div class="intro-copy-block">
+            <span class="kicker"><i class="fa-solid fa-circle-dot"></i>Personal finance, made for travel and trade</span>
+            <h1>Know exactly what your money is worth, before you send it.</h1>
+            <p class="intro-copy">Compare live mid-market rates across 150+ currencies and see your converted amount update as you type.</p>
+        </div>
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span><strong>Private by design</strong><br>Nothing you enter is stored on our servers</span>
+        </div>
+    </section>
+
+    <div class="workspace-grid">
+
+        <section class="converter-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-kicker">Converter</span>
+                    <h2>Run a conversion</h2>
+                </div>
+                <span class="api-status"><span class="status-dot"></span>Live rate</span>
+            </div>
+
+            <form>
+                <div class="amount">
+                    <label for="amount">Amount</label>
+                    <div class="amount-field">
+                        <input type="number" id="amount" name="amount" value="1" min="0.01" step="any" inputmode="decimal">
+                        <span id="fromCodeLabel">USD</span>
+                    </div>
+                </div>
+
+                <div class="quick-amounts">
+                    <span>Quick select</span>
+                    <button type="button" class="quick-amount" data-amount="100">100</button>
+                    <button type="button" class="quick-amount" data-amount="500">500</button>
+                    <button type="button" class="quick-amount" data-amount="1000">1,000</button>
+                    <button type="button" class="quick-amount" data-amount="5000">5,000</button>
+                </div>
+
+                <div class="dropdown currency-pair">
+                    <div class="from currency-field">
+                        <label>From</label>
+                        <div class="select">
+                            <img src="https://flagsapi.com/US/flat/64.png" alt="">
+                            <select id="fromCurrency" name="fromCurrency">
+                                <option value="USD" selected>USD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" class="swap-button" id="swap-icon" aria-label="Swap currencies" title="Swap currencies">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </button>
+
+                    <div class="to currency-field">
+                        <label>To</label>
+                        <div class="select">
+                            <img src="https://flagsapi.com/IN/flat/64.png" alt="">
+                            <select id="toCurrency" name="toCurrency">
+                                <option value="INR" selected>INR</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div>
+                        <span class="result-label">Converted amount</span>
+                        <strong class="msg">Getting exchange rate...</strong>
+                    </div>
+                    <button type="button" class="copy-button" id="copy-result" title="Copy result" aria-label="Copy result">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="rate-meta">
+                    <span><i class="fa-regular fa-clock"></i> <span id="last-updated">Updating now</span></span>
+                    <span id="rate-display">1 USD = -- INR</span>
+                </div>
+
+                <button class="primary-button" type="submit">
+                    <span>Convert currency</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <aside class="side-column">
+            <section class="info-panel">
+                <div class="panel-heading compact">
+                    <div>
+                        <span class="section-kicker">Market snapshot</span>
+                        <h2>Today's highlights</h2>
+                    </div>
+                    <i class="fa-solid fa-chart-line panel-icon"></i>
+                </div>
+                <div class="market-row">
+                    <span><b class="currency-badge usd">$</b><span><strong>USD / EUR</strong><small>US Dollar / Euro</small></span></span>
+                    <strong>0.92</strong>
+                </div>
+                <div class="market-row">
+                    <span><b class="currency-badge gbp">£</b><span><strong>GBP / USD</strong><small>British Pound / US Dollar</small></span></span>
+                    <strong>1.27</strong>
+                </div>
+                <div class="market-row">
+                    <span><b class="currency-badge jpy">¥</b><span><strong>JPY / USD</strong><small>Japanese Yen / US Dollar</small></span></span>
+                    <strong>0.0067</strong>
+                </div>
+            </section>
+
+            <section class="history-panel">
+                <div class="panel-heading compact">
+                    <div>
+                        <span class="section-kicker">Recent activity</span>
+                        <h2>Your conversions</h2>
+                    </div>
+                    <button class="text-button" id="clear-history" type="button">Clear</button>
+                </div>
+                <div id="history-list">
+                    <p class="empty-history">Your recent conversions will appear here.</p>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <footer>
+        <span>Indicative mid-market rates, for reference only.</span>
+        <span>Data from Currency API <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+    </footer>
+</main>
+
+<script src="codes.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
